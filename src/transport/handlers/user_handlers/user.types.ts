@@ -1,14 +1,15 @@
 import type { Response, Request } from "express";
-import type { UserCredendialsBody } from "../../dto/user/request";
+import type {userSchema} from "../../dto/user/request"
+import z from "zod"
 
 export interface UserHandlerContract{
     register: (
-        req: Request<{}, {}, UserCredendialsBody>,
+        req: Request<{}, {}, z.infer<typeof userSchema>>,
         res: Response,
     ) => Promise<void>
 
     login: (
-        req: Request<{}, {}, UserCredendialsBody>,
+        req: Request<{}, {}, z.infer<typeof userSchema>>,
         res: Response,
     ) => Promise<void>
 

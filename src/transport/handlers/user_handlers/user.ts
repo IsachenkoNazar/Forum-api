@@ -15,12 +15,6 @@ export function createUserHandler(
             try{
                 const {email, password} = req.body
 
-                if (!email || !password){
-                    res.status(422).json({message: 'Validation error'})
-                    return
-                }
-
-
                 const user = await service.register({email, password})
                 res.status(201).json(user)
 
